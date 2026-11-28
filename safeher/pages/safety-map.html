@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Map | SafeHer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .map-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #8e44ad;
+        }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            z-index: 1;
+        }
+
+        .map-btn {
+            background: #e84393;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+        }
+
+        .map-btn:hover {
+            opacity: 0.85;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .map-note {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff0f6;
+            border-radius: 10px;
+            color: #542b45;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="map-container">
+
+        <a href="../index.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <h1>Safety Map</h1>
+        <p>Find nearby emergency services and safe places.</p>
+
+        <button class="map-btn" id="locateBtn">
+            📍 My Location
+        </button>
+
+        <button class="map-btn" id="policeBtn">
+            🚔 Police Stations
+        </button>
+
+        <button class="map-btn" id="hospitalBtn">
+            🏥 Hospitals
+        </button>
+
+        <button class="map-btn" id="safePlaceBtn">
+            🏪 Safe Places
+        </button>
+
+        <div id="status">
+            Click My Location to begin.
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-note">
+            <strong>Safety reminder:</strong>
+            Map information may be incomplete or outdated.
+            Verify locations before relying on them in an emergency.
+        </div>
+
+    </main>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="../js/safety-map.js"></script>
+
+</body>
+</html>

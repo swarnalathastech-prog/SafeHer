@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeHer | Login</title>
+
+  <link rel="stylesheet" href="../css/login.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff1f5, #f5edff);
+      font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+      width: 90%;
+      max-width: 420px;
+      background: white;
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 15px 45px rgba(100, 40, 80, 0.12);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      color: #8d315d;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #633b52;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e8d5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: #c75a91;
+      box-shadow: 0 0 0 3px #fce7f3;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #bd5488, #874a9e);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.92;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .status.error {
+      color: #c0395a;
+    }
+
+    .status.success {
+      color: #27835b;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    #recaptcha-container {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <div class="logo">🌷</div>
+
+    <h1>Welcome to SafeHer</h1>
+
+    <p class="subtitle">
+      Your safety, your strength, your space.<br>
+      Sign in to continue.
+    </p>
+
+    <!-- Phone Number Section -->
+    <div id="phoneSection">
+
+      <div class="input-group">
+        <label for="phone">Mobile Number</label>
+
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Enter 10-digit mobile number"
+          maxlength="10"
+          autocomplete="tel-national"
+        >
+      </div>
+
+      <button id="sendOtpBtn" class="primary-btn">
+        Send OTP
+      </button>
+
+    </div>
+
+    <!-- OTP Section -->
+    <div id="otpSection" class="hidden">
+
+      <div class="input-group">
+        <label for="otp">Enter verification code</label>
+
+        <input
+          type="text"
+          id="otp"
+          placeholder="Enter 6-digit OTP"
+          maxlength="6"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+        >
+      </div>
+
+      <button id="verifyOtpBtn" class="primary-btn">
+        Verify OTP
+      </button>
+
+      <button
+        id="backBtn"
+        style="margin-top:15px;background:none;border:none;color:#a14b7b;cursor:pointer;"
+      >
+        Change phone number
+      </button>
+
+    </div>
+
+    <!-- Firebase reCAPTCHA -->
+    <div id="recaptcha-container"></div>
+
+    <p id="status" class="status"></p>
+
+    <div class="footer">
+      By continuing, you agree to use SafeHer responsibly.<br>
+      Your security matters to us. 💗
+    </div>
+
+  </div>
+
+  <script type="module">
+
+    import { auth } from "../js/firebase.js";
+
+    import {
+      RecaptchaVerifier,
+      signInWithPhoneNumber
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const phoneInput = document.getElementById("phone");
+    const otpInput = document.getElementById("otp");
+
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+    const backBtn = document.getElementById("backBtn");
+
+    const phoneSection = document.getElementById("phoneSection");
+    const otpSection = document.getElementById("otpSection");
+
+    const status = document.getElementById("status");
+
+    let confirmationResult = null;
+    let recaptchaVerifier = null;
+
+    function showStatus(message, type = "") {
+      status.textContent = message;
+      status.className = "status " + type;
+    }
+
+    // Initialize reCAPTCHA
+    function setupRecaptcha() {
+      if (!recaptchaVerifier) {
+        recaptchaVerifier = new RecaptchaVerifier(
+          auth,
+          "recaptcha-container",
+          {
+            size: "normal"
+          }
+        );
+      }
+
+      return recaptchaVerifier;
+    }
+
+    // Send OTP
+    sendOtpBtn.addEventListener("click", async () => {
+
+      const phone = phoneInput.value.trim();
+
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showStatus(
+          "Please enter a valid 10-digit Indian mobile number.",
+          "error"
+        );
+        return;
+      }
+
+      sendOtpBtn.disabled = true;
+      showStatus("Preparing phone verification...");
+
+      try {
+
+        const verifier = setupRecaptcha();
+
+        await verifier.render();
+
+        showStatus("Sending OTP...");
+
+        confirmationResult = await signInWithPhoneNumber(
+          auth,
+          "+91" + phone,
+          verifier
+        );
+
+        phoneSection.classList.add("hidden");
+        otpSection.classList.remove("hidden");
+
+        showStatus(
+          "OTP sent successfully! Check your phone.",
+          "success"
+        );
+
+      } catch (error) {
+
+        console.error(error);
+
+        showStatus(
+          error.message || "Unable to send OTP. Please try again.",
+          "error"
+        );
+
+      } finally {
+
+        sendOtpBtn.disabled = false;
+
+      }
+
+    });
+
+    // Verify OTP
+    verifyOtpBtn.addEventListener("click", async () => {
+
+      const otp = otpInput.value.trim();
+
+      if (!/^\d{6}$/.test(otp)) {
+        showStatus("Enter the 6-digit OTP.", "error");
+        return;
+      }
+
+      if (!confirmationResult) {
+        showStatus("Please request an OTP first.", "error");
+        return;
+      }
+
+      verifyOtpBtn.disabled = true;
+      showStatus("Verifying OTP...");
+
+      try {
+
+        const result = await confirmationResult.confirm(otp);
+
+        console.log("Authenticated user:", result.user.uid);
+
+        showStatus(
+          "Verification successful! Opening SafeHer...",
+          "success"
+        );
+
+        setTimeout(() => {
+          window.location.href = "../index.html";
+        }, 1000);
+
+      } catch (error) {
+
+        console.error(error);
+
+        showStatus(
+          "Invalid OTP or verification failed. Please try again.",
+          "error"
+        );
+
+      } finally {
+
+        verifyOtpBtn.disabled = false;
+
+      }
+
+    });
+
+    // Return to phone entry
+    backBtn.addEventListener("click", () => {
+
+      otpSection.classList.add("hidden");
+      phoneSection.classList.remove("hidden");
+
+      otpInput.value = "";
+
+      showStatus("");
+
+    });
+
+  </script>
+
+</body>
+</html>

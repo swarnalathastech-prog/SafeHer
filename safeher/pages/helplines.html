@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeHer | Helplines</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    body {
+      background: #fff8fb;
+    }
+
+    .helpline-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 28px;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+      color: #803956;
+      margin-bottom: 10px;
+    }
+
+    .page-heading p {
+      color: #777;
+      line-height: 1.6;
+    }
+
+    .helpline-banner {
+      background: linear-gradient(135deg, #893c65, #9b5aab);
+      color: white;
+      padding: 35px;
+      border-radius: 22px;
+      margin-bottom: 30px;
+    }
+
+    .helpline-banner h2 {
+      margin-top: 0;
+      font-size: 27px;
+    }
+
+    .helpline-banner p {
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .helpline-card {
+      background: white;
+      border: 1px solid #f1dce7;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 5px 18px rgba(100, 40, 80, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .helpline-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(100, 40, 80, 0.08);
+    }
+
+    .helpline-icon {
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+
+    .helpline-card h3 {
+      color: #71334f;
+      margin-bottom: 10px;
+    }
+
+    .helpline-number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #b64e80;
+      margin: 15px 0;
+    }
+
+    .helpline-card p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 65px;
+    }
+
+    .call-button {
+      display: block;
+      text-align: center;
+      padding: 13px;
+      background: #f8e4ef;
+      color: #873e60;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 18px;
+      transition: 0.2s;
+    }
+
+    .call-button:hover {
+      background: #efcddd;
+    }
+
+    .safety-note {
+      background: #fff0f5;
+      border: 1px solid #f3d4e2;
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 30px;
+      color: #753950;
+      line-height: 1.8;
+    }
+
+    .back-button {
+      display: inline-block;
+      text-decoration: none;
+      color: #8a4264;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .helpline-page {
+        padding: 25px 16px;
+      }
+
+      .helpline-banner {
+        padding: 25px;
+      }
+
+      .helpline-banner h2 {
+        font-size: 23px;
+      }
+
+      .helpline-number {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="helpline-page">
+
+    <a href="../index.html" class="back-button">
+      ← Back to Dashboard
+    </a>
+
+    <header class="page-heading">
+      <h1>Emergency Helplines</h1>
+      <p>
+        Help is closer than you think.
+        Reach out to the appropriate emergency service when you need support.
+      </p>
+    </header>
+
+    <section class="helpline-banner">
+      <h2>Need immediate assistance?</h2>
+      <p>
+        If you are in immediate danger in India, call 112 for emergency assistance.
+        Try to move to a safer location if possible.
+      </p>
+    </section>
+
+    <section class="helpline-grid">
+
+      <!-- Emergency -->
+      <article class="helpline-card">
+        <div class="helpline-icon">🚨</div>
+        <h3>Emergency Response</h3>
+        <div class="helpline-number">112</div>
+        <p>
+          India's emergency response number for police,
+          fire and emergency medical assistance.
+        </p>
+        <a href="tel:112" class="call-button">Call 112</a>
+      </article>
+
+      <!-- Women Helpline -->
+      <article class="helpline-card">
+        <div class="helpline-icon">🌸</div>
+        <h3>Women Helpline</h3>
+        <div class="helpline-number">181</div>
+        <p>
+          Women-focused support and assistance.
+          Availability may vary by state.
+        </p>
+        <a href="tel:181" class="call-button">Call 181</a>
+      </article>
+
+      <!-- Police -->
+      <article class="helpline-card">
+        <div class="helpline-icon">👮</div>
+        <h3>Women Police Helpline</h3>
+        <div class="helpline-number">1091</div>
+        <p>
+          Women-focused police assistance.
+          Availability and routing may vary.
+        </p>
+        <a href="tel:1091" class="call-button">Call 1091</a>
+      </article>
+
+      <!-- Medical -->
+      <article class="helpline-card">
+        <div class="helpline-icon">🏥</div>
+        <h3>Ambulance</h3>
+        <div class="helpline-number">108</div>
+        <p>
+          Emergency medical and ambulance assistance
+          where the service is available.
+        </p>
+        <a href="tel:108" class="call-button">Call 108</a>
+      </article>
+
+    </section>
+
+    <section class="safety-note">
+      <strong>Remember:</strong><br>
+      Stay calm if possible, share your location with a trusted person,
+      move toward a populated or safer area and contact emergency services.
+      SafeHer is a support tool and cannot guarantee emergency response.
+    </section>
+
+  </main>
+
+</body>
+</html>

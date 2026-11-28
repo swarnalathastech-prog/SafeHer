@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer | Audio Recording</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --berry: #6E3158;
+            --berry-dark: #51223F;
+            --rose: #E78BAE;
+            --blush: #FAE1E8;
+            --lavender: #E8DDF5;
+            --cream: #FFF8F1;
+            --text: #382A38;
+            --muted: #897889;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--berry);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #F0E5EB;
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 12px 35px rgba(110,49,88,0.07);
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #CB5D89;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--berry);
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .mic-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--blush);
+            border: 10px solid #F8EDF2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 35px auto 20px;
+        }
+
+        .timer {
+            font-size: 35px;
+            font-weight: 700;
+            color: var(--berry);
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+
+        .status {
+            color: var(--muted);
+            font-size: 14px;
+            min-height: 22px;
+        }
+
+        .status.recording {
+            color: #C34470;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #E78BAE, #D85B83);
+            color: white;
+        }
+
+        .stop-btn {
+            background: var(--berry);
+            color: white;
+        }
+
+        .reset-btn {
+            background: var(--blush);
+            color: var(--berry);
+        }
+
+        .audio-output {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .audio-output audio {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .download-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--lavender);
+            color: var(--berry);
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .privacy-note {
+            background: #FFF7F2;
+            border: 1px solid #F3E6EC;
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .privacy-note h3 {
+            color: var(--berry);
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .privacy-note p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .controls button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="../index.html" class="back-link">← Back to Dashboard</a>
+
+    <div class="card">
+
+        <span class="eyebrow">YOUR SAFETY TOOL</span>
+
+        <h1>Audio Recorder ♡</h1>
+
+        <p class="description">
+            Record audio when you need to document an incident.
+            Recording starts only when you choose to start it.
+        </p>
+
+        <div class="mic-circle" id="micIcon">🎙️</div>
+
+        <div class="timer" id="timer">00:00</div>
+
+        <p class="status" id="status">
+            Recording is currently inactive.
+        </p>
+
+        <div class="controls">
+
+            <button class="start-btn" id="startBtn">
+                ● Start Recording
+            </button>
+
+            <button class="stop-btn" id="stopBtn" disabled>
+                ■ Stop Recording
+            </button>
+
+            <button class="reset-btn" id="resetBtn">
+                ↻ Reset
+            </button>
+
+        </div>
+
+        <div class="audio-output" id="audioOutput">
+
+            <h3 style="color:var(--berry);">
+                Your recording is ready
+            </h3>
+
+            <audio id="audioPlayer" controls></audio>
+
+            <br>
+
+            <a class="download-btn" id="downloadBtn" download="SafeHer-recording.webm">
+                ↓ Download Recording
+            </a>
+
+        </div>
+
+        <div class="privacy-note">
+
+            <h3>♡ Privacy matters</h3>
+
+            <p>
+                Your microphone will only be activated after you press
+                Start Recording and grant permission. This prototype
+                keeps the recording in your browser session and lets
+                you download it. It does not automatically upload or
+                send the recording to your emergency contacts.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const timerDisplay = document.getElementById("timer");
+    const statusDisplay = document.getElementById("status");
+    const micIcon = document.getElementById("micIcon");
+
+    const audioOutput = document.getElementById("audioOutput");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioBlob = null;
+    let audioUrl = null;
+
+    let seconds = 0;
+    let timerInterval = null;
+    let stream = null;
+
+    function updateTimer() {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(remainingSeconds).padStart(2, "0");
+    }
+
+    function clearTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function stopTracks() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+    }
+
+    function releaseAudioUrl() {
+        if (audioUrl) {
+            URL.revokeObjectURL(audioUrl);
+            audioUrl = null;
+        }
+    }
+
+    startBtn.addEventListener("click", async function () {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia ||
+            !window.MediaRecorder) {
+
+            statusDisplay.textContent =
+                "Audio recording is not supported in this browser.";
+
+            return;
+        }
+
+        startBtn.disabled = true;
+        statusDisplay.textContent = "Waiting for microphone permission...";
+
+        try {
+
+            stream = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+
+            audioChunks = [];
+
+            let mimeType = "";
+
+            if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+                mimeType = "audio/webm;codecs=opus";
+            } else if (MediaRecorder.isTypeSupported("audio/webm")) {
+                mimeType = "audio/webm";
+            }
+
+            mediaRecorder = mimeType
+                ? new MediaRecorder(stream, { mimeType })
+                : new MediaRecorder(stream);
+
+            mediaRecorder.ondataavailable = function (event) {
+                if (event.data && event.data.size > 0) {
+                    audioChunks.push(event.data);
+                }
+            };
+
+            mediaRecorder.onstop = function () {
+
+                audioBlob = new Blob(audioChunks, {
+                    type: mediaRecorder.mimeType || "audio/webm"
+                });
+
+                releaseAudioUrl();
+
+                audioUrl = URL.createObjectURL(audioBlob);
+
+                audioPlayer.src = audioUrl;
+                downloadBtn.href = audioUrl;
+
+                const extension = audioBlob.type.includes("ogg")
+                    ? "ogg"
+                    : audioBlob.type.includes("mp4")
+                    ? "m4a"
+                    : "webm";
+
+                downloadBtn.download = "SafeHer-recording." + extension;
+
+                audioOutput.style.display = "block";
+
+                statusDisplay.textContent =
+                    "Recording finished. You can play or download it.";
+
+                micIcon.textContent = "💗";
+
+                stopTracks();
+            };
+
+            mediaRecorder.start();
+
+            seconds = 0;
+            updateTimer();
+
+            timerInterval = setInterval(function () {
+                seconds++;
+                updateTimer();
+            }, 1000);
+
+            statusDisplay.textContent = "Recording is in progress...";
+            statusDisplay.classList.add("recording");
+
+            micIcon.textContent = "🔴";
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+
+            audioOutput.style.display = "none";
+
+        } catch (error) {
+
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+
+            stopTracks();
+
+            statusDisplay.classList.remove("recording");
+
+            if (error.name === "NotAllowedError") {
+                statusDisplay.textContent =
+                    "Microphone permission denied. Allow microphone access to record.";
+            } else if (error.name === "NotFoundError") {
+                statusDisplay.textContent =
+                    "No microphone was found on this device.";
+            } else {
+                statusDisplay.textContent =
+                    "Could not start recording. Please try again.";
+            }
+
+        }
+    });
+
+    stopBtn.addEventListener("click", function () {
+
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+
+            mediaRecorder.stop();
+
+            clearTimer();
+
+            stopBtn.disabled = true;
+            startBtn.disabled = false;
+
+            statusDisplay.classList.remove("recording");
+        }
+
+    });
+
+    resetBtn.addEventListener("click", function () {
+
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+        }
+
+        clearTimer();
+        stopTracks();
+        releaseAudioUrl();
+
+        audioChunks = [];
+        audioBlob = null;
+        mediaRecorder = null;
+
+        seconds = 0;
+        updateTimer();
+
+        audioPlayer.removeAttribute("src");
+        audioPlayer.load();
+
+        audioOutput.style.display = "none";
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+
+        micIcon.textContent = "🎙️";
+
+        statusDisplay.textContent =
+            "Recording is currently inactive.";
+
+        statusDisplay.classList.remove("recording");
+
+    });
+
+    window.addEventListener("beforeunload", function () {
+        clearTimer();
+        stopTracks();
+        releaseAudioUrl();
+    });
+
+</script>
+
+</body>
+</html>

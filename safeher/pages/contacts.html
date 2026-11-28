@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Contacts | SafeHer</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contacts-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .contact-form, .contact-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .contact-form input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .add-btn {
+            background: #e84393;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #ffe5ec;
+            color: #c2185b;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .contact-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-card h3 {
+            margin: 0 0 7px;
+            color: #38204f;
+        }
+
+        .contact-card p {
+            margin: 0;
+            color: #666;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8e44ad;
+            text-decoration: none;
+        }
+
+        .empty-message {
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contacts-container">
+
+        <a href="../index.html" class="back-link">← Back to Dashboard</a>
+
+        <h1>Emergency Contacts</h1>
+        <p>Add trusted people who can help you during an emergency.</p>
+
+        <section class="contact-form">
+            <h2>Add New Contact</h2>
+
+            <form id="contactForm">
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Enter contact name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="contactPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+                <button type="submit" class="add-btn">
+                    + Add Contact
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Your Saved Contacts</h2>
+            <div id="contactsList"></div>
+        </section>
+
+    </main>
+
+    <script src="../js/contacts.js"></script>
+</body>
+</html>

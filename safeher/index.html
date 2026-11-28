@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer | Your Safety Companion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♡</div>
+            <h2>SafeHer</h2>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav>
+            <a class="active" href="index.html"><span>⌂</span> Dashboard</a>
+            <a href="pages/contacts.html"><span>♡</span> Emergency Contacts</a>
+            <a href="pages/safety-map.html"><span>⌖</span> Safety Map</a>
+            <a href="pages/helplines.html"><span>☎</span> Helplines</a>
+            <a href="pages/profile.html"><span>⚙</span> Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <span>✿</span>
+                <p>You deserve to feel safe, wherever you go.</p>
+            </div>
+            <p class="sidebar-footer">SafeHer · Safety with care</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SAFETY SPACE</p>
+                <h1>Hello, beautiful soul <span>♡</span></h1>
+                <p class="header-subtitle">
+                    You're not alone. We're here to help you feel safer.
+                </p>
+            </div>
+
+            <div class="header-badge">
+                <span>✿</span>
+                <p>Stay safe. Stay empowered.</p>
+            </div>
+        </header>
+
+        <!-- SOS PANEL -->
+        <section class="sos-panel">
+            <div class="sos-content">
+
+                <div class="sos-text">
+                    <span class="section-tag">EMERGENCY SUPPORT</span>
+                    <h2>Need help right now?</h2>
+                    <p>
+                        Press SOS to activate your emergency assistance
+                        workflow and share your location.
+                    </p>
+
+                    <div class="sos-trust">
+                        <span>♡</span>
+                        Your safety matters. You are in control.
+                    </div>
+                </div>
+
+                <div class="sos-action">
+                    <button id="sosButton" class="sos-button">
+                        SOS
+                    </button>
+                    <p class="sos-caption">Tap for emergency assistance</p>
+                </div>
+
+            </div>
+
+            <div class="shake-strip">
+                <div class="shake-info">
+                    <span class="shake-icon">↗</span>
+                    <div>
+                        <strong>Shake-to-SOS</strong>
+                        <p>Enable phone shake detection for quick access.</p>
+                    </div>
+                </div>
+
+                <button id="shakeButton" class="shake-btn">
+                    Enable
+                </button>
+            </div>
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="quick-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">QUICK ACCESS</span>
+                    <h2>Your safety tools</h2>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+
+                <a href="pages/contacts.html" class="feature-card">
+                    <div class="card-icon icon-rose">♡</div>
+                    <div>
+                        <h3>Emergency Contacts</h3>
+                        <p>Your trusted people, always within reach.</p>
+                    </div>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="pages/safety-map.html" class="feature-card">
+                    <div class="card-icon icon-lavender">⌖</div>
+                    <div>
+                        <h3>Safety Map</h3>
+                        <p>Find nearby police stations and hospitals.</p>
+                    </div>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="pages/helplines.html" class="feature-card">
+                    <div class="card-icon icon-peach">☎</div>
+                    <div>
+                        <h3>Helplines</h3>
+                        <p>Know where to reach out for support.</p>
+                    </div>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="pages/profile.html" class="feature-card">
+                    <div class="card-icon icon-sage">⚙</div>
+                    <div>
+                        <h3>My Profile</h3>
+                        <p>Manage your personal safety preferences.</p>
+                    </div>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- AUDIO RECORDING -->
+        <section class="recorder-section" id="recorderSection">
+
+            <div class="recorder-header">
+                <div class="recorder-heading">
+                    <div class="recorder-icon">🎙</div>
+                    <div>
+                        <span class="section-tag">PERSONAL SAFETY TOOL</span>
+                        <h2>Audio Recorder</h2>
+                    </div>
+                </div>
+
+                <span class="recorder-badge">Private recording</span>
+            </div>
+
+            <p class="recorder-description">
+                Record audio when you choose to document an incident.
+                Your microphone activates only after you press Start.
+            </p>
+
+            <div class="recorder-controls">
+
+                <div class="recorder-status-area">
+                    <div class="recording-dot" id="recordingDot"></div>
+                    <span id="recordingStatus">
+                        Recording inactive
+                    </span>
+                </div>
+
+                <div class="recording-timer" id="recordingTimer">
+                    00:00
+                </div>
+
+                <div class="recording-buttons">
+                    <button id="startRecording" class="record-start">
+                        ● Start
+                    </button>
+
+                    <button id="stopRecording" class="record-stop" disabled>
+                        ■ Stop
+                    </button>
+
+                    <button id="resetRecording" class="record-reset">
+                        ↻ Reset
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="audio-playback" id="audioPlayback">
+                <p class="playback-title">Your recording is ready ♡</p>
+                <audio id="audioPlayer" controls></audio>
+                <a id="downloadRecording" class="download-recording">
+                    ↓ Download audio
+                </a>
+            </div>
+
+            <div class="recorder-privacy">
+                <span>♡</span>
+                <p>
+                    This browser prototype records only when you activate it.
+                    Audio is not automatically uploaded or sent to contacts.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- BOTTOM CONTENT -->
+        <div class="bottom-grid">
+
+            <section class="checklist-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-tag">LITTLE REMINDERS</span>
+                        <h2>Your safety checklist</h2>
+                    </div>
+                    <span class="checklist-decoration">✿</span>
+                </div>
+
+                <div class="check-item">
+                    <span class="check-circle">♡</span>
+                    <p>Keep your phone charged.</p>
+                </div>
+
+                <div class="check-item">
+                    <span class="check-circle">♡</span>
+                    <p>Keep trusted contacts updated.</p>
+                </div>
+
+                <div class="check-item">
+                    <span class="check-circle">♡</span>
+                    <p>Know your local emergency numbers.</p>
+                </div>
+
+                <div class="check-item">
+                    <span class="check-circle">♡</span>
+                    <p>Share your journey when needed.</p>
+                </div>
+            </section>
+
+            <section class="helplines-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-tag">INDIA</span>
+                        <h2>Emergency numbers</h2>
+                    </div>
+                </div>
+
+                <div class="number-card">
+                    <div>
+                        <p class="number-label">National Emergency</p>
+                        <h3>112</h3>
+                    </div>
+                    <a href="tel:112" class="call-button">Call ↗</a>
+                </div>
+
+                <div class="number-card">
+                    <div>
+                        <p class="number-label">Women Helpline</p>
+                        <h3>181</h3>
+                    </div>
+                    <a href="tel:181" class="call-button">Call ↗</a>
+                </div>
+
+                <div class="number-card">
+                    <div>
+                        <p class="number-label">Women Police Helpline</p>
+                        <h3>1091</h3>
+                    </div>
+                    <a href="tel:1091" class="call-button">Call ↗</a>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="dashboard-footer">
+            <p>Made with ♡ for your safety and independence.</p>
+            <p>SafeHer</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Keep existing SOS and shake functionality -->
+<script src="js/sos.js"></script>
+<script src="js/shake.js"></script>
+
+<!-- Dashboard and recording logic -->
+<script src="js/app.js"></script>
+
+<script type="module" src="js/auth-guard.js"></script>
+
+</body>
+</html>
